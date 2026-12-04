@@ -201,7 +201,38 @@ a.lbl-h:hover{color:var(--kick)}
 .facts dt{font:600 13px/1.3 var(--head);letter-spacing:.04em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
 .facts dd{margin:0;min-width:0}.facts dd span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .facts a{text-decoration-color:#9FB0C8;text-underline-offset:3px}
-.map{display:block;width:100%;height:100%;min-height:320px;border:0}
+/* Office Locations: our own map (the PSW / LIUNA concept map; site/js/office-map.js) */
+.omap{position:relative;height:100%;min-height:400px;background:#DCE6F0;overflow:hidden}
+/* the whole state: a finger scrolls the page; zoomed in: a finger moves the map */
+.omap .usmap{position:absolute;inset:0;display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.omap .usmap.in{touch-action:none;cursor:grab}.omap .usmap.in:active{cursor:grabbing}
+.usmap path{vector-effect:non-scaling-stroke}
+.usmap .st{fill:#F4F5F7;stroke:#DFE3E9;stroke-width:1;stroke-linejoin:round}
+.usmap .st.sel{fill:#fff;stroke:none}
+.usmap .sel-line path{fill:none;stroke:var(--navy);stroke-width:2.5;stroke-linejoin:round;pointer-events:none}
+.usmap .rd{fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.usmap .rd.inter{stroke:#9AA7B8;stroke-width:1.8}
+.usmap .rd.us-hwy{stroke:#BCC5D1;stroke-width:1.1;display:none}
+.usmap .rd.st-hwy{stroke:#D0D6DE;stroke-width:.9;display:none}
+.usmap.z2 .rd.us-hwy,.usmap.z3 .rd.st-hwy{display:inline}
+.usmap.z2 .rd.inter{stroke-width:2.4}
+.usmap .lake{fill:#DCE6F0;stroke:#C3D1E1;stroke-width:.8;pointer-events:none}
+.usmap .labels{pointer-events:none}
+.usmap .city circle{fill:#6B7480;stroke:#fff;stroke-width:1}
+.usmap .city text{font:500 11px var(--font);fill:#4A5361;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.usmap .city.t1 text{font-weight:700;font-size:12px;fill:#2F3845}
+.usmap .city.t2,.usmap .city.t3,.usmap .shield,.usmap .city.out{display:none}
+.usmap.z2 .city.t2:not(.out),.usmap.z3 .city.t3:not(.out),.usmap.z2 .shield.sh2:not(.out),.usmap.z3 .shield.sh3:not(.out),.usmap.z2 .city.out.t1,.usmap.z3 .city.out.t2,.usmap.z5 .city.out.t3,.usmap.z2 .shield.out.sh2,.usmap.z3 .shield.out.sh3{display:inline}
+.usmap .city.out text{fill:#6B7480}
+.usmap .shield path{vector-effect:none}
+.usmap .sh-body{fill:#1A3F8F;stroke:#fff;stroke-width:1.4}.usmap .sh-band{fill:#C8102E}
+.usmap .shield text{font:700 10px var(--font);fill:#fff;text-anchor:middle}
+.usmap .pin{cursor:pointer;outline:none}
+.usmap .pin path{fill:var(--navy);stroke:#fff;stroke-width:1.6;transition:fill .15s}
+.usmap .pin .dot{fill:#fff}.usmap .pin .hit{fill:transparent;pointer-events:all}
+.usmap .pin:hover path,.usmap .pin:focus-visible path{fill:var(--accent)}
+.zm-ctl{position:absolute;right:10px;top:10px;z-index:4;display:flex;flex-direction:column;gap:4px}
+.zm-ctl .ico{box-shadow:0 1px 4px rgba(22,36,79,.15)}
 .card.flush{padding:0;overflow:hidden}
 .prose{padding:16px 20px;font-size:14.5px;line-height:1.6;overflow-wrap:anywhere}
 .prose p{margin:0 0 10px}.prose>*:last-child{margin-bottom:0}
@@ -294,7 +325,7 @@ a.lbl-h:hover{color:var(--kick)}
   .nav-row{gap:22px}
 }
 /* ---------- phone */
-@media (max-width:640px){
+@media (max-width:640px){.omap{min-height:340px}
   .wrap{padding:0 14px}
   :root{--gap:12px}
   .mast .wrap{min-height:62px;gap:10px;justify-content:space-between}
